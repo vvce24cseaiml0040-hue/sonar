@@ -1,20 +1,16 @@
 pipeline {
     agent any
 
+    tools {
+        maven 'maven3'
+    }
+
     environment {
         DOCKER_IMAGE = 'vinay211200/jenkins-java-app'
         DOCKER_CREDENTIALS = 'dockerhub-credentials'
     }
 
     stages {
-
-        stage('Checkout') {
-            steps {
-                git branch: 'main',
-                    url: 'https://github.com/vvce24cseaiml0040-hue/sonar.git'
-            }
-        }
-
         stage('Build Application') {
             steps {
                 bat 'mvn clean package'
